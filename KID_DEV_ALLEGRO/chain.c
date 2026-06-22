@@ -286,6 +286,27 @@ void chain_reaction(Enemy enemies[], Hero *h){
 }
 }
 
+float chain_load_record() {
+	float record = 0;
+	FILE *f = fopen("record.txt", "r");
+	if(f != NULL) {
+		fscanf(f, "%f", &record);
+		fclose(f);
+	}
+	return record;
+}
+
+void chain_save_record(float score) {
+	float record = chain_load_record();
+	if(score > record) {
+		FILE *f = fopen("record.txt", "w");
+		if(f != NULL) {
+			fprintf(f, "%f", score);
+			fclose(f);
+		}
+	}
+}
+
 
 
 int main(int argc, char **argv){
@@ -490,6 +511,7 @@ int main(int argc, char **argv){
 	} //fim do while
      
 	//procedimentos de fim de jogo (fecha a tela, limpa a memoria, etc)
+	chain_save_record(Hero.score);
 	
 
 		char my_text[100];
