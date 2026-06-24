@@ -99,7 +99,7 @@ void initHero(Hero *s) {
 	s->ship.cor = al_map_rgb(100 + rand()%156, 100 + rand()%156, 100 + rand()%156);
 	s->ship.x = SCREEN_W/2;
 	s->ship.y = SCREEN_H - HERO_H - 10;
-	s->ship.vel = 2;
+	s->ship.vel = 5;
 	s->dir_x = 0;
 	s->dir_y = 0;
 	initTiro(&s->ship);
@@ -108,7 +108,7 @@ void initHero(Hero *s) {
 
 void drawScenario(Hero s) {
 
-	char score_txt[5];
+	char score_txt[20];
 
 	// Limpa a tela a cada frame antes de desenhar tudo novamente.
 	al_clear_to_color(BKG_COLOR);
@@ -122,10 +122,9 @@ void drawHero(Hero s) {
 	// Desenha a nave do jogador como um triangulo.
 	al_draw_filled_triangle(s.ship.x, s.ship.y, s.ship.x - HERO_W/2, s.ship.y + HERO_H, s.ship.x + HERO_W/2, s.ship.y + HERO_H, s.ship.cor);
 
-	char score_txt[5];
-	sprintf(score_txt, "%d", (int)s.score);
-	//imprime o texto armazenado em my_text na posicao x=10,y=10 e com a cor rgb(128,200,30)
-	al_draw_text(FONT_32, s.ship.cor, 100, 20, 0, score_txt);	
+	// Mostra a pontuacao alinhada no canto inferior direito.
+	al_draw_textf(FONT_32, s.ship.cor, SCREEN_W - 10, SCREEN_H - 40,
+		ALLEGRO_ALIGN_RIGHT, "%d", (int)s.score);
 
 	// Desenha o campo de forca do jogador quando ele estiver ativo.
 	al_draw_circle(s.ship.tiro.x, s.ship.tiro.y, s.ship.tiro.raio, s.ship.tiro.cor, BORDA_TIRO);
@@ -175,7 +174,7 @@ void chain_draw_enemies(Enemy enemies[]) {
 void updateHero(Hero *s) {
 
 	// Atualiza a posicao do jogador de acordo com as teclas pressionadas.
-	s->ship.x += s->dir_x * s->ship.vel;
+	s->ship.x += s->dir_x * 2;
 
 	s->ship.y += s->dir_y * s->ship.vel;
 
